@@ -1,0 +1,2742 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meweda School — Jimma Branch | Quality Education in Ethiopia</title>
+    <meta
+      name="description"
+      content="Meweda School Jimma Branch — A leading private primary school in Jimma, Ethiopia providing quality education, discipline, and character development."
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind Config -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+            },
+            colors: {
+              brand: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                200: "#bfdbfe",
+                300: "#93c5fd",
+                400: "#60a5fa",
+                500: "#3b82f6",
+                600: "#2563eb",
+                700: "#1d4ed8",
+                800: "#1e40af",
+                900: "#1e3a8a",
+              },
+              accent: {
+                50: "#ecfdf5",
+                100: "#d1fae5",
+                200: "#a7f3d0",
+                300: "#6ee7b7",
+                400: "#34d399",
+                500: "#10b981",
+                600: "#059669",
+                700: "#047857",
+                800: "#065f46",
+                900: "#064e3b",
+              },
+            },
+            animation: {
+              float: "float 6s ease-in-out infinite",
+              "float-delay": "float 6s ease-in-out 2s infinite",
+              "pulse-slow": "pulse 3s ease-in-out infinite",
+              "fade-in-up": "fadeInUp 0.6s ease-out forwards",
+              "fade-in-left": "fadeInLeft 0.6s ease-out forwards",
+              "fade-in-right": "fadeInRight 0.6s ease-out forwards",
+              "scale-in": "scaleIn 0.5s ease-out forwards",
+            },
+            keyframes: {
+              float: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-20px)" },
+              },
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(30px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              fadeInLeft: {
+                "0%": { opacity: "0", transform: "translateX(-30px)" },
+                "100%": { opacity: "1", transform: "translateX(0)" },
+              },
+              fadeInRight: {
+                "0%": { opacity: "0", transform: "translateX(30px)" },
+                "100%": { opacity: "1", transform: "translateX(0)" },
+              },
+              scaleIn: {
+                "0%": { opacity: "0", transform: "scale(0.9)" },
+                "100%": { opacity: "1", transform: "scale(1)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Base styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* Selection styling */
+      ::selection {
+        background-color: rgba(37, 99, 235, 0.3);
+        color: #1e3a8a;
+      }
+      .dark ::selection {
+        background-color: rgba(96, 165, 250, 0.3);
+        color: #93c5fd;
+      }
+
+      /* Scrollbar - Light */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      .light ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+      .light ::-webkit-scrollbar-thumb {
+        background: #93c5fd;
+        border-radius: 4px;
+      }
+      .light ::-webkit-scrollbar-thumb:hover {
+        background: #3b82f6;
+      }
+      /* Scrollbar - Dark */
+      .dark ::-webkit-scrollbar-track {
+        background: #0f172a;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #1e40af;
+        border-radius: 4px;
+      }
+      .dark ::-webkit-scrollbar-thumb:hover {
+        background: #3b82f6;
+      }
+
+      /* Scroll reveal animation base */
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-40px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-left.active {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(40px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-right.active {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .reveal-scale {
+        opacity: 0;
+        transform: scale(0.9);
+        transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal-scale.active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Staggered children */
+      .stagger-children .reveal:nth-child(1) {
+        transition-delay: 0ms;
+      }
+      .stagger-children .reveal:nth-child(2) {
+        transition-delay: 100ms;
+      }
+      .stagger-children .reveal:nth-child(3) {
+        transition-delay: 200ms;
+      }
+      .stagger-children .reveal:nth-child(4) {
+        transition-delay: 300ms;
+      }
+      .stagger-children .reveal:nth-child(5) {
+        transition-delay: 400ms;
+      }
+      .stagger-children .reveal:nth-child(6) {
+        transition-delay: 500ms;
+      }
+      .stagger-children .reveal:nth-child(7) {
+        transition-delay: 600ms;
+      }
+      .stagger-children .reveal:nth-child(8) {
+        transition-delay: 700ms;
+      }
+
+      /* Hero gradient overlay */
+      .hero-gradient {
+        background: linear-gradient(
+          135deg,
+          rgba(30, 58, 138, 0.92) 0%,
+          rgba(37, 99, 235, 0.85) 30%,
+          rgba(5, 150, 105, 0.75) 70%,
+          rgba(4, 120, 87, 0.85) 100%
+        );
+      }
+
+      /* Glass effect */
+      .glass {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      /* Card hover effect */
+      .card-hover {
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .light .card-hover:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15);
+      }
+      .dark .card-hover:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.2);
+      }
+
+      /* Gradient text */
+      .gradient-text {
+        background: linear-gradient(135deg, #2563eb, #059669);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Button shine effect */
+      .btn-shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-shine::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.25),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+      .btn-shine:hover::after {
+        left: 100%;
+      }
+
+      /* Decorative pattern */
+      .light .pattern-dots {
+        background-image: radial-gradient(
+          circle,
+          rgba(37, 99, 235, 0.08) 1px,
+          transparent 1px
+        );
+        background-size: 24px 24px;
+      }
+      .dark .pattern-dots {
+        background-image: radial-gradient(
+          circle,
+          rgba(96, 165, 250, 0.05) 1px,
+          transparent 1px
+        );
+        background-size: 24px 24px;
+      }
+
+      /* Nav active link */
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #2563eb, #059669);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+        border-radius: 1px;
+      }
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* Map placeholder */
+      .light .map-placeholder {
+        background: linear-gradient(
+          135deg,
+          #e2e8f0 0%,
+          #f1f5f9 50%,
+          #e2e8f0 100%
+        );
+      }
+      .dark .map-placeholder {
+        background: linear-gradient(
+          135deg,
+          #1e293b 0%,
+          #0f172a 50%,
+          #1e293b 100%
+        );
+      }
+      .map-placeholder {
+        position: relative;
+        overflow: hidden;
+      }
+      .map-placeholder::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+        background-size: 30px 30px;
+      }
+
+      /* Toast notification */
+      .toast {
+        transform: translateX(120%);
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .toast.show {
+        transform: translateX(0);
+      }
+
+      /* Counter glow */
+      .light .stat-glow {
+        box-shadow: 0 0 40px rgba(37, 99, 235, 0.08);
+      }
+      .dark .stat-glow {
+        box-shadow: 0 0 40px rgba(59, 130, 246, 0.1);
+      }
+
+      /* Mobile menu */
+      .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .mobile-menu.open {
+        max-height: 500px;
+      }
+
+      /* Feature icon container */
+      .feature-icon {
+        position: relative;
+      }
+      .feature-icon::before {
+        content: "";
+        position: absolute;
+        inset: -4px;
+        border-radius: 16px;
+        background: linear-gradient(
+          135deg,
+          rgba(37, 99, 235, 0.15),
+          rgba(5, 150, 105, 0.15)
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .card-hover:hover .feature-icon::before {
+        opacity: 1;
+      }
+
+      /* Theme Toggle Switch */
+      .theme-toggle {
+        position: relative;
+        width: 56px;
+        height: 28px;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: background-color 0.4s ease;
+        flex-shrink: 0;
+      }
+      .light .theme-toggle {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      }
+      .dark .theme-toggle {
+        background: linear-gradient(135deg, #1e3a8a, #312e81);
+      }
+      .theme-toggle-circle {
+        position: absolute;
+        top: 3px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .light .theme-toggle-circle {
+        left: 3px;
+        background: white;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      }
+      .dark .theme-toggle-circle {
+        left: 31px;
+        background: #1e1b4b;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      }
+      .theme-toggle-circle svg {
+        width: 14px;
+        height: 14px;
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+      .light .theme-toggle-circle .sun-icon {
+        opacity: 1;
+        transform: rotate(0deg);
+      }
+      .light .theme-toggle-circle .moon-icon {
+        opacity: 0;
+        transform: rotate(-90deg);
+        position: absolute;
+      }
+      .dark .theme-toggle-circle .sun-icon {
+        opacity: 0;
+        transform: rotate(90deg);
+        position: absolute;
+      }
+      .dark .theme-toggle-circle .moon-icon {
+        opacity: 1;
+        transform: rotate(0deg);
+      }
+
+      /* Smooth theme transition on all elements */
+      html.theme-transitioning,
+      html.theme-transitioning *,
+      html.theme-transitioning *::before,
+      html.theme-transitioning *::after {
+        transition:
+          background-color 0.4s ease,
+          color 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease !important;
+      }
+
+      /* Marquee for partners */
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .animate-marquee {
+        animation: marquee 30s linear infinite;
+      }
+
+      /* Dark mode card styles */
+      .dark .dark-card {
+        background: #1e293b;
+        border-color: #334155;
+      }
+    </style>
+  </head>
+
+  <body
+    class="font-sans antialiased bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-200"
+  >
+    <!-- ============================================= -->
+    <!-- NAVIGATION                                     -->
+    <!-- ============================================= -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 md:h-20">
+          <!-- Logo -->
+          <a href="#hero" class="flex items-center gap-3 group">
+            <div
+              class="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-br from-brand-600 to-accent-600 flex items-center justify-center shadow-lg shadow-brand-500/20 group-hover:shadow-brand-500/40 transition-shadow duration-300"
+            >
+              <i
+                data-lucide="graduation-cap"
+                class="w-5 h-5 md:w-6 md:h-6 text-white"
+              ></i>
+            </div>
+            <div class="flex flex-col">
+              <span
+                class="text-lg md:text-xl font-bold text-white leading-tight"
+                >Meweda School</span
+              >
+              <span
+                class="text-[10px] md:text-xs font-medium text-white/70 leading-tight"
+                >Jimma Branch</span
+              >
+            </div>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <div class="hidden md:flex items-center gap-8">
+            <a
+              href="#about"
+              class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors"
+              >About</a
+            >
+            <a
+              href="#programs"
+              class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors"
+              >Programs</a
+            >
+            <a
+              href="#features"
+              class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors"
+              >Features</a
+            >
+            <a
+              href="#leadership"
+              class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors"
+              >Leadership</a
+            >
+            <a
+              href="#contact"
+              class="nav-link text-sm font-medium text-white/80 hover:text-white transition-colors"
+              >Contact</a
+            >
+
+            <!-- Theme Toggle -->
+            <div
+              class="theme-toggle"
+              id="theme-toggle"
+              role="switch"
+              aria-label="Toggle dark mode"
+              tabindex="0"
+            >
+              <div class="theme-toggle-circle">
+                <svg
+                  class="sun-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#f59e0b"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                  <line x1="1" y1="12" x2="3" y2="12"></line>
+                  <line x1="21" y1="12" x2="23" y2="12"></line>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg
+                  class="moon-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#a5b4fc"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                  ></path>
+                </svg>
+              </div>
+            </div>
+
+            <!-- <a
+              href="#contact"
+              class="btn-shine inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-brand-600 to-accent-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-brand-500/25 transition-all duration-300 hover:-translate-y-0.5"
+            >
+              Enroll Now
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a> -->
+          </div>
+
+          <!-- Mobile Menu Button + Theme Toggle -->
+          <div class="flex md:hidden items-center gap-3">
+            <div
+              class="theme-toggle"
+              id="theme-toggle-mobile"
+              role="switch"
+              aria-label="Toggle dark mode"
+              tabindex="0"
+            >
+              <div class="theme-toggle-circle">
+                <svg
+                  class="sun-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#f59e0b"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                  <line x1="1" y1="12" x2="3" y2="12"></line>
+                  <line x1="21" y1="12" x2="23" y2="12"></line>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg
+                  class="moon-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#a5b4fc"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                  ></path>
+                </svg>
+              </div>
+            </div>
+            <button
+              id="mobile-menu-btn"
+              class="p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+              aria-label="Toggle menu"
+            >
+              <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden">
+          <div class="py-4 space-y-1 border-t border-white/10">
+            <a
+              href="#about"
+              class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-colors"
+              >About</a
+            >
+            <a
+              href="#programs"
+              class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-colors"
+              >Programs</a
+            >
+            <a
+              href="#features"
+              class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-colors"
+              >Features</a
+            >
+            <a
+              href="#leadership"
+              class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-colors"
+              >Leadership</a
+            >
+            <a
+              href="#contact"
+              class="mobile-link block px-4 py-3 rounded-xl text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-colors"
+              >Contact</a
+            >
+            <!-- <div class="pt-2 px-4">
+              <a
+                href="#contact"
+                class="btn-shine flex items-center justify-center gap-2 w-full px-5 py-3 bg-gradient-to-r from-brand-600 to-accent-600 text-white text-sm font-semibold rounded-xl"
+              >
+                Enroll Now
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============================================= -->
+    <!-- HERO SECTION                                   -->
+    <!-- ============================================= -->
+    <section
+      id="hero"
+      class="relative min-h-screen flex items-center overflow-hidden"
+    >
+      <!-- Background Image -->
+      <div class="absolute inset-0">
+        <img
+          src="https://picsum.photos/seed/meweda-school-hero/1920/1080.jpg"
+          alt="School campus"
+          class="w-full h-full object-cover"
+        />
+        <div class="hero-gradient absolute inset-0"></div>
+      </div>
+
+      <!-- Decorative Elements -->
+      <div
+        class="absolute top-20 right-10 w-72 h-72 bg-accent-400/10 rounded-full blur-3xl animate-float"
+      ></div>
+      <div
+        class="absolute bottom-20 left-10 w-96 h-96 bg-brand-400/10 rounded-full blur-3xl animate-float-delay"
+      ></div>
+
+      <!-- Content -->
+      <div
+        class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 md:py-0"
+      >
+        <div class="max-w-3xl">
+          <!-- Badge -->
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 animate-fade-in-up"
+            style="animation-delay: 0.1s"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-accent-400 animate-pulse-slow"
+            ></span>
+            <span class="text-sm font-medium text-white/90"
+              >Admissions Open for 2026</span
+            >
+          </div>
+
+          <!-- Heading -->
+          <h1
+            class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] tracking-tight mb-6 animate-fade-in-up"
+            style="animation-delay: 0.2s"
+          >
+            Shaping Future
+            <span
+              class="block mt-1 bg-gradient-to-r from-accent-300 to-accent-200 bg-clip-text text-transparent"
+            >
+              Leaders of Ethiopia
+            </span>
+          </h1>
+
+          <!-- Subheading -->
+          <p
+            class="text-lg md:text-xl text-white/80 leading-relaxed mb-10 max-w-xl animate-fade-in-up"
+            style="animation-delay: 0.35s"
+          >
+            Meweda School Jimma Branch provides quality education, builds strong
+            character, and prepares students for success in medicine, aviation,
+            engineering, and beyond.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div
+            class="flex flex-col sm:flex-row gap-4 animate-fade-in-up"
+            style="animation-delay: 0.5s"
+          >
+            <a
+              href="#contact"
+              class="btn-shine inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-brand-800 text-base font-bold rounded-2xl hover:shadow-2xl hover:shadow-white/20 transition-all duration-300 hover:-translate-y-1"
+            >
+              <i data-lucide="user-plus" class="w-5 h-5"></i>
+              Enroll Your Child
+            </a>
+            <a
+              href="#about"
+              class="inline-flex items-center justify-center gap-3 px-8 py-4 glass text-white text-base font-semibold rounded-2xl hover:bg-white/20 transition-all duration-300 hover:-translate-y-1"
+            >
+              <i data-lucide="play-circle" class="w-5 h-5"></i>
+              Learn More
+            </a>
+          </div>
+
+          <!-- Quick Stats -->
+          <div
+            class="flex flex-wrap gap-6 mt-14 animate-fade-in-up"
+            style="animation-delay: 0.65s"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="w-12 h-12 rounded-xl glass flex items-center justify-center"
+              >
+                <i data-lucide="users" class="w-5 h-5 text-accent-300"></i>
+              </div>
+              <div>
+                <div class="text-xl font-bold text-white">800+</div>
+                <div class="text-xs text-white/60">Students</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-12 h-12 rounded-xl glass flex items-center justify-center"
+              >
+                <i data-lucide="award" class="w-5 h-5 text-accent-300"></i>
+              </div>
+              <div>
+                <div class="text-xl font-bold text-white">100+</div>
+                <div class="text-xs text-white/60">Staff</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-12 h-12 rounded-xl glass flex items-center justify-center"
+              >
+                <i data-lucide="book-open" class="w-5 h-5 text-accent-300"></i>
+              </div>
+              <div>
+                <div class="text-xl font-bold text-white">10+</div>
+                <div class="text-xs text-white/60">Subjects</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div
+        class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce"
+      >
+        <span class="text-xs text-white/50 font-medium">Scroll</span>
+        <i data-lucide="chevron-down" class="w-5 h-5 text-white/50"></i>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- ABOUT SECTION                                  -->
+    <!-- ============================================= -->
+    <section
+      id="about"
+      class="relative py-24 md:py-32 bg-white dark:bg-slate-950 overflow-hidden"
+    >
+      <!-- Background Pattern -->
+      <div class="absolute inset-0 pattern-dots opacity-50"></div>
+      <div
+        class="absolute top-0 right-0 w-96 h-96 bg-brand-100/40 dark:bg-brand-900/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+          <div
+            class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 dark:bg-brand-900/30 border border-brand-100 dark:border-brand-800/50 mb-6"
+          >
+            <i
+              data-lucide="info"
+              class="w-4 h-4 text-brand-600 dark:text-brand-400"
+            ></i>
+            <span
+              class="text-sm font-semibold text-brand-700 dark:text-brand-300"
+              >About Our School</span
+            >
+          </div>
+          <h2
+            class="reveal text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6"
+          >
+            A Legacy of
+            <span class="gradient-text"> Excellence in Education</span>
+          </h2>
+          <p
+            class="reveal text-lg text-slate-500 dark:text-slate-400 leading-relaxed"
+          >
+            Discover what makes Meweda School one of the most trusted
+            educational institutions in Jimma.
+          </p>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <!-- Image Side -->
+          <div class="reveal-left relative">
+            <div
+              class="relative rounded-3xl overflow-hidden shadow-2xl shadow-brand-900/10 dark:shadow-brand-900/30"
+            >
+              <img
+                src="https://cdn-ilcbogb.nitrocdn.com/jqONZGLREjOwuIofHDrkTzKWhcYTWLgh/assets/images/optimized/rev-be49329/mewedaschool.com/wp-content/uploads/elementor/thumbs/photo_2024-09-24_16-37-36-qx1k6oo035fv6r0b4ckv3lmz2gt51kuaysje4bai90.webp"
+                alt="Meweda School campus"
+                class="w-full h-[400px] md:h-[500px] object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-brand-900/30 to-transparent"
+              ></div>
+            </div>
+
+            <!-- Floating Card -->
+            <div
+              class="absolute -bottom-6 -right-4 md:-right-8 bg-white dark:bg-slate-800 rounded-2xl shadow-xl shadow-slate-900/10 dark:shadow-black/30 p-5 flex items-center gap-4 border border-slate-100 dark:border-slate-700"
+            >
+              <div
+                class="w-14 h-14 rounded-xl bg-gradient-to-br from-accent-500 to-accent-600 flex items-center justify-center flex-shrink-0"
+              >
+                <i data-lucide="trophy" class="w-7 h-7 text-white"></i>
+              </div>
+              <div>
+                <div
+                  class="text-2xl font-extrabold text-slate-900 dark:text-white"
+                >
+                  Top Rated
+                </div>
+                <div class="text-sm text-slate-500 dark:text-slate-400">
+                  Private School in Jimma
+                </div>
+              </div>
+            </div>
+
+            <!-- Decorative -->
+            <div
+              class="absolute -top-4 -left-4 w-24 h-24 border-2 border-brand-200 dark:border-brand-800 rounded-2xl -z-10"
+            ></div>
+          </div>
+
+          <!-- Text Side -->
+          <div class="reveal-right">
+            <h3
+              class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mb-6 leading-tight"
+            >
+              Committed to Quality Education & Character Building
+            </h3>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              Meweda High School (Jimma Branch) is one of the leading private
+              schools in Jimma, Ethiopia. The school is committed to providing
+              quality education while shaping students' character and
+              discipline. It offers strong academic programs that prepare
+              students for higher education and future careers.
+            </p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+              Teachers emphasize hard work, good manners, and leadership
+              development. The school also introduces students to various career
+              paths such as medicine, aviation, and other professional fields.
+              It provides a safe, supportive, and inspiring environment where
+              young learners can grow and succeed.
+            </p>
+
+            <!-- Key Points -->
+            <div class="space-y-4">
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-8 h-8 rounded-lg bg-accent-50 dark:bg-accent-900/30 flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <i
+                    data-lucide="check-circle-2"
+                    class="w-5 h-5 text-accent-600 dark:text-accent-400"
+                  ></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white">
+                    Character-Driven Education
+                  </div>
+                  <div class="text-sm text-slate-500 dark:text-slate-400">
+                    Building discipline, integrity, and moral values in every
+                    student
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-8 h-8 rounded-lg bg-accent-50 dark:bg-accent-900/30 flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <i
+                    data-lucide="check-circle-2"
+                    class="w-5 h-5 text-accent-600 dark:text-accent-400"
+                  ></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white">
+                    Career-Focused Approach
+                  </div>
+                  <div class="text-sm text-slate-500 dark:text-slate-400">
+                    Early exposure to medicine, aviation, engineering, and more
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div
+                  class="w-8 h-8 rounded-lg bg-accent-50 dark:bg-accent-900/30 flex items-center justify-center flex-shrink-0 mt-0.5"
+                >
+                  <i
+                    data-lucide="check-circle-2"
+                    class="w-5 h-5 text-accent-600 dark:text-accent-400"
+                  ></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-slate-900 dark:text-white">
+                    Safe & Supportive Environment
+                  </div>
+                  <div class="text-sm text-slate-500 dark:text-slate-400">
+                    A nurturing space where every child can thrive
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- MISSION & VISION SECTION                       -->
+    <!-- ============================================= -->
+    <section
+      class="relative py-24 md:py-32 bg-slate-50 dark:bg-slate-900 overflow-hidden"
+    >
+      <div class="absolute inset-0 pattern-dots opacity-30"></div>
+      <div
+        class="absolute bottom-0 left-0 w-80 h-80 bg-accent-100/50 dark:bg-accent-900/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <div
+            class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 dark:bg-brand-900/30 border border-brand-100 dark:border-brand-800/50 mb-6"
+          >
+            <i
+              data-lucide="compass"
+              class="w-4 h-4 text-brand-600 dark:text-brand-400"
+            ></i>
+            <span
+              class="text-sm font-semibold text-brand-700 dark:text-brand-300"
+              >Mission & Vision</span
+            >
+          </div>
+          <h2
+            class="reveal text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight"
+          >
+            Guided by <span class="gradient-text">Purpose</span>
+          </h2>
+        </div>
+
+        <!-- Cards -->
+        <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <!-- Mission Card -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-3xl p-8 md:p-10 border border-slate-100 dark:border-slate-700 shadow-sm"
+          >
+            <div
+              class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center mb-8 shadow-lg shadow-brand-500/20"
+            >
+              <i data-lucide="target" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+              Our Mission
+            </h3>
+            <p
+              class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg"
+            >
+              To deliver high-quality education and training in a safe and
+              supportive learning environment. The school aims to develop
+              students with strong moral values, self-discipline, and leadership
+              skills so they can contribute positively to their community and
+              country.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <span
+                class="px-3 py-1.5 bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-sm font-medium rounded-lg"
+                >Quality Education</span
+              >
+              <span
+                class="px-3 py-1.5 bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-sm font-medium rounded-lg"
+                >Moral Values</span
+              >
+              <span
+                class="px-3 py-1.5 bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-sm font-medium rounded-lg"
+                >Leadership</span
+              >
+            </div>
+          </div>
+
+          <!-- Vision Card -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-3xl p-8 md:p-10 border border-slate-100 dark:border-slate-700 shadow-sm"
+          >
+            <div
+              class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent-500 to-accent-700 flex items-center justify-center mb-8 shadow-lg shadow-accent-500/20"
+            >
+              <i data-lucide="eye" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+              Our Vision
+            </h3>
+            <p
+              class="text-slate-600 dark:text-slate-300 leading-relaxed text-lg"
+            >
+              To become a leading private school recognized for producing
+              excellent, hardworking, and responsible students. The school
+              strives to develop future leaders, critical thinkers, and
+              professionals in fields such as medicine, aviation, and
+              engineering.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <span
+                class="px-3 py-1.5 bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 text-sm font-medium rounded-lg"
+                >Future Leaders</span
+              >
+              <span
+                class="px-3 py-1.5 bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 text-sm font-medium rounded-lg"
+                >Critical Thinkers</span
+              >
+              <span
+                class="px-3 py-1.5 bg-accent-50 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 text-sm font-medium rounded-lg"
+                >Professionals</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- ACADEMIC PROGRAMS SECTION                      -->
+    <!-- ============================================= -->
+    <section
+      id="programs"
+      class="relative py-24 md:py-32 bg-white dark:bg-slate-950 overflow-hidden"
+    >
+      <div
+        class="absolute top-1/2 right-0 w-96 h-96 bg-brand-50/60 dark:bg-brand-900/15 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+          <div
+            class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 dark:bg-brand-900/30 border border-brand-100 dark:border-brand-800/50 mb-6"
+          >
+            <i
+              data-lucide="book-open"
+              class="w-4 h-4 text-brand-600 dark:text-brand-400"
+            ></i>
+            <span
+              class="text-sm font-semibold text-brand-700 dark:text-brand-300"
+              >Academic Programs</span
+            >
+          </div>
+          <h2
+            class="reveal text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6"
+          >
+            Comprehensive <span class="gradient-text">Curriculum</span>
+          </h2>
+          <p
+            class="reveal text-lg text-slate-500 dark:text-slate-400 leading-relaxed"
+          >
+            Our well-rounded academic programs are designed to give students a
+            strong foundation across multiple disciplines.
+          </p>
+        </div>
+
+        <!-- Programs Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 stagger-children">
+          <!-- Languages -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-2xl p-7 border border-slate-100 dark:border-slate-700 shadow-sm text-center group"
+          >
+            <div
+              class="feature-icon relative w-16 h-16 mx-auto rounded-2xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center mb-5 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/50 transition-colors"
+            >
+              <i
+                data-lucide="languages"
+                class="w-8 h-8 text-blue-600 dark:text-blue-400"
+              ></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+              Languages
+            </h3>
+            <div class="flex flex-wrap justify-center gap-2">
+              <span
+                class="px-2.5 py-1 bg-slate-50 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md"
+                >English</span
+              >
+              <span
+                class="px-2.5 py-1 bg-slate-50 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md"
+                >Amharic</span
+              >
+              <span
+                class="px-2.5 py-1 bg-slate-50 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md"
+                >Afaan Oromo</span
+              >
+              <span
+                class="px-2.5 py-1 bg-slate-50 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md"
+                >Arabic</span
+              >
+            </div>
+          </div>
+
+          <!-- Mathematics -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-2xl p-7 border border-slate-100 dark:border-slate-700 shadow-sm text-center group"
+          >
+            <div
+              class="feature-icon relative w-16 h-16 mx-auto rounded-2xl bg-violet-50 dark:bg-violet-900/30 flex items-center justify-center mb-5 group-hover:bg-violet-100 dark:group-hover:bg-violet-900/50 transition-colors"
+            >
+              <i
+                data-lucide="calculator"
+                class="w-8 h-8 text-violet-600 dark:text-violet-400"
+              ></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+              Mathematics
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              Building strong numerical and problem-solving skills from the
+              ground up.
+            </p>
+          </div>
+
+          <!-- General Science -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-2xl p-7 border border-slate-100 dark:border-slate-700 shadow-sm text-center group"
+          >
+            <div
+              class="feature-icon relative w-16 h-16 mx-auto rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center mb-5 group-hover:bg-emerald-100 dark:group-hover:bg-emerald-900/50 transition-colors"
+            >
+              <i
+                data-lucide="flask-conical"
+                class="w-8 h-8 text-emerald-600 dark:text-emerald-400"
+              ></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+              General Science
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              Hands-on learning that sparks curiosity about the natural world.
+            </p>
+          </div>
+
+          <!-- Social Studies -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-2xl p-7 border border-slate-100 dark:border-slate-700 shadow-sm text-center group"
+          >
+            <div
+              class="feature-icon relative w-16 h-16 mx-auto rounded-2xl bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center mb-5 group-hover:bg-amber-100 dark:group-hover:bg-amber-900/50 transition-colors"
+            >
+              <i
+                data-lucide="globe"
+                class="w-8 h-8 text-amber-600 dark:text-amber-400"
+              ></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+              Social Studies
+            </h3>
+            <div class="flex flex-wrap justify-center gap-2">
+              <span
+                class="px-2.5 py-1 bg-slate-50 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md"
+                >History</span
+              >
+              <span
+                class="px-2.5 py-1 bg-slate-50 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md"
+                >Geography</span
+              >
+              <span
+                class="px-2.5 py-1 bg-slate-50 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md"
+                >Civic Ed.</span
+              >
+            </div>
+          </div>
+
+          <!-- ICT -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-2xl p-7 border border-slate-100 dark:border-slate-700 shadow-sm text-center group"
+          >
+            <div
+              class="feature-icon relative w-16 h-16 mx-auto rounded-2xl bg-cyan-50 dark:bg-cyan-900/30 flex items-center justify-center mb-5 group-hover:bg-cyan-100 dark:group-hover:bg-cyan-900/50 transition-colors"
+            >
+              <i
+                data-lucide="monitor"
+                class="w-8 h-8 text-cyan-600 dark:text-cyan-400"
+              ></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+              Basic ICT
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              Computer literacy and digital skills for the modern age.
+            </p>
+          </div>
+
+          <!-- Arts & Physical Ed -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-2xl p-7 border border-slate-100 dark:border-slate-700 shadow-sm text-center group"
+          >
+            <div
+              class="feature-icon relative w-16 h-16 mx-auto rounded-2xl bg-rose-50 dark:bg-rose-900/30 flex items-center justify-center mb-5 group-hover:bg-rose-100 dark:group-hover:bg-rose-900/50 transition-colors"
+            >
+              <i
+                data-lucide="palette"
+                class="w-8 h-8 text-rose-600 dark:text-rose-400"
+              ></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+              Arts & Physical Ed
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              Nurturing creativity, physical fitness, and self-expression.
+            </p>
+          </div>
+
+          <!-- Moral Education -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-2xl p-7 border border-slate-100 dark:border-slate-700 shadow-sm text-center group"
+          >
+            <div
+              class="feature-icon relative w-16 h-16 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center mb-5 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/50 transition-colors"
+            >
+              <i
+                data-lucide="heart-handshake"
+                class="w-8 h-8 text-indigo-600 dark:text-indigo-400"
+              ></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+              Moral Education
+            </h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              Building ethical foundations, discipline, and strong character.
+            </p>
+          </div>
+
+          <!-- Career Guidance -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-2xl p-7 border border-slate-100 dark:border-slate-700 shadow-sm text-center group"
+          >
+            <div
+              class="feature-icon relative w-16 h-16 mx-auto rounded-2xl bg-teal-50 dark:bg-teal-900/30 flex items-center justify-center mb-5 group-hover:bg-teal-100 dark:group-hover:bg-teal-900/50 transition-colors"
+            >
+              <i
+                data-lucide="rocket"
+                class="w-8 h-8 text-teal-600 dark:text-teal-400"
+              ></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">
+              Career Guidance
+            </h3>
+            <div class="flex flex-wrap justify-center gap-2">
+              <span
+                class="px-2.5 py-1 bg-slate-50 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md"
+                >Medicine</span
+              >
+              <span
+                class="px-2.5 py-1 bg-slate-50 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md"
+                >Aviation</span
+              >
+              <span
+                class="px-2.5 py-1 bg-slate-50 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 text-xs font-medium rounded-md"
+                >Engineering</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- SPECIAL FEATURES SECTION                       -->
+    <!-- ============================================= -->
+    <section
+      id="features"
+      class="relative py-24 md:py-32 bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 overflow-hidden"
+    >
+      <!-- Decorative -->
+      <div
+        class="absolute top-0 left-1/4 w-96 h-96 bg-brand-600/10 rounded-full blur-3xl"
+      ></div>
+      <div
+        class="absolute bottom-0 right-1/4 w-80 h-80 bg-accent-600/10 rounded-full blur-3xl"
+      ></div>
+      <div
+        class="absolute inset-0"
+        style="
+          background-image: radial-gradient(
+            circle at 1px 1px,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 0
+          );
+          background-size: 40px 40px;
+        "
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+          <div
+            class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4 text-accent-400"></i>
+            <span class="text-sm font-semibold text-white/90"
+              >What Makes Us Special</span
+            >
+          </div>
+          <h2
+            class="reveal text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-6"
+          >
+            Why Families Choose
+            <span
+              class="bg-gradient-to-r from-accent-300 to-accent-400 bg-clip-text text-transparent"
+            >
+              Meweda</span
+            >
+          </h2>
+          <p class="reveal text-lg text-slate-400 leading-relaxed">
+            Our unique approach to education goes beyond textbooks to create
+            well-rounded individuals.
+          </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+          <!-- Feature 1 -->
+          <div class="reveal card-hover glass rounded-2xl p-8 group">
+            <div
+              class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500/20 to-blue-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i data-lucide="users-round" class="w-7 h-7 text-blue-400"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">
+              Separate Learning Environments
+            </h3>
+            <p class="text-slate-400 leading-relaxed">
+              Dedicated, comfortable learning spaces for boys and girls to
+              ensure focused and effective education.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="reveal card-hover glass rounded-2xl p-8 group">
+            <div
+              class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-500/20 to-cyan-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i data-lucide="computer" class="w-7 h-7 text-cyan-400"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">
+              Modern Computer Labs
+            </h3>
+            <p class="text-slate-400 leading-relaxed">
+              Fully equipped computer labs giving students hands-on experience
+              with technology and digital literacy.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="reveal card-hover glass rounded-2xl p-8 group">
+            <div
+              class="w-14 h-14 rounded-xl bg-gradient-to-br from-violet-500/20 to-violet-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i data-lucide="plane" class="w-7 h-7 text-violet-400"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">
+              Career Day Programs
+            </h3>
+            <p class="text-slate-400 leading-relaxed">
+              Special career days introducing students to exciting fields like
+              aviation, medicine, and engineering.
+            </p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="reveal card-hover glass rounded-2xl p-8 group">
+            <div
+              class="w-14 h-14 rounded-xl bg-gradient-to-br from-emerald-500/20 to-emerald-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i data-lucide="trophy" class="w-7 h-7 text-emerald-400"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Sports Programs</h3>
+            <p class="text-slate-400 leading-relaxed">
+              Active sports programs including a football club that promotes
+              teamwork, fitness, and healthy competition.
+            </p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="reveal card-hover glass rounded-2xl p-8 group">
+            <div
+              class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500/20 to-amber-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i data-lucide="shield-check" class="w-7 h-7 text-amber-400"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">
+              Strong Moral Foundation
+            </h3>
+            <p class="text-slate-400 leading-relaxed">
+              Discipline-based education that instills good manners, integrity,
+              and a sense of responsibility.
+            </p>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="reveal card-hover glass rounded-2xl p-8 group">
+            <div
+              class="w-14 h-14 rounded-xl bg-gradient-to-br from-rose-500/20 to-rose-600/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300"
+            >
+              <i data-lucide="heart" class="w-7 h-7 text-rose-400"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Safe & Nurturing</h3>
+            <p class="text-slate-400 leading-relaxed">
+              A secure, supportive campus environment where children feel
+              valued, protected, and inspired to learn.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- STATISTICS SECTION                             -->
+    <!-- ============================================= -->
+    <section
+      class="relative py-24 md:py-28 bg-white dark:bg-slate-950 overflow-hidden"
+    >
+      <div class="absolute inset-0 pattern-dots opacity-30"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <div
+            class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 dark:bg-brand-900/30 border border-brand-100 dark:border-brand-800/50 mb-6"
+          >
+            <i
+              data-lucide="bar-chart-3"
+              class="w-4 h-4 text-brand-600 dark:text-brand-400"
+            ></i>
+            <span
+              class="text-sm font-semibold text-brand-700 dark:text-brand-300"
+              >Our Numbers</span
+            >
+          </div>
+          <h2
+            class="reveal text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight"
+          >
+            Meweda at a <span class="gradient-text">Glance</span>
+          </h2>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
+          <!-- Stat 1 -->
+          <div
+            class="reveal-scale stat-glow text-center bg-white dark:bg-slate-800 rounded-3xl p-8 md:p-10 border border-slate-100 dark:border-slate-700 shadow-sm"
+          >
+            <div
+              class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center mb-6 shadow-lg shadow-brand-500/20"
+            >
+              <i data-lucide="users" class="w-8 h-8 text-white"></i>
+            </div>
+            <div
+              class="text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white mb-2"
+            >
+              <span class="counter" data-target="100">0</span>+
+            </div>
+            <div
+              class="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-1"
+            >
+              Teachers & Staff
+            </div>
+            <div class="text-sm text-slate-500 dark:text-slate-400">
+              Dedicated educators
+            </div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div
+            class="reveal-scale stat-glow text-center bg-white dark:bg-slate-800 rounded-3xl p-8 md:p-10 border border-slate-100 dark:border-slate-700 shadow-sm"
+          >
+            <div
+              class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-accent-500 to-accent-700 flex items-center justify-center mb-6 shadow-lg shadow-accent-500/20"
+            >
+              <i data-lucide="user-check" class="w-8 h-8 text-white"></i>
+            </div>
+            <div
+              class="text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white mb-2"
+            >
+              <span class="counter" data-target="800">0</span>+
+            </div>
+            <div
+              class="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-1"
+            >
+              Students Enrolled
+            </div>
+            <div class="text-sm text-slate-500 dark:text-slate-400">
+              Growing every year
+            </div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div
+            class="reveal-scale stat-glow text-center bg-white dark:bg-slate-800 rounded-3xl p-8 md:p-10 border border-slate-100 dark:border-slate-700 shadow-sm"
+          >
+            <div
+              class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center mb-6 shadow-lg shadow-violet-500/20"
+            >
+              <i data-lucide="calendar-check" class="w-8 h-8 text-white"></i>
+            </div>
+            <div
+              class="text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white mb-2"
+            >
+              <span class="counter" data-target="24">0</span>+
+            </div>
+            <div
+              class="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-1"
+            >
+              Years of Service
+            </div>
+            <div class="text-sm text-slate-500 dark:text-slate-400">
+              Trusted by families
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- LEADERSHIP SECTION                             -->
+    <!-- ============================================= -->
+    <section
+      id="leadership"
+      class="relative py-24 md:py-32 bg-slate-50 dark:bg-slate-900 overflow-hidden"
+    >
+      <div class="absolute inset-0 pattern-dots opacity-30"></div>
+      <div
+        class="absolute top-0 left-1/2 w-[600px] h-[600px] bg-brand-100/30 dark:bg-brand-900/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+          <div
+            class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 dark:bg-brand-900/30 border border-brand-100 dark:border-brand-800/50 mb-6"
+          >
+            <i
+              data-lucide="crown"
+              class="w-4 h-4 text-brand-600 dark:text-brand-400"
+            ></i>
+            <span
+              class="text-sm font-semibold text-brand-700 dark:text-brand-300"
+              >School Leadership</span
+            >
+          </div>
+          <h2
+            class="reveal text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6"
+          >
+            Guided by <span class="gradient-text">Experienced Leaders</span>
+          </h2>
+          <p
+            class="reveal text-lg text-slate-500 dark:text-slate-400 leading-relaxed"
+          >
+            Our leadership team brings decades of combined experience in
+            education and administration.
+          </p>
+        </div>
+
+        <!-- Leadership Grid -->
+        <div
+          class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto stagger-children"
+        >
+          <!-- Leader 1 -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 shadow-sm text-center"
+          >
+            <div
+              class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-6 shadow-lg shadow-brand-500/20 border border-slate-200"
+            >
+              <img
+                src="img/Kasahun img.png"
+                alt="Profile Image"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">
+              School Director
+            </h3>
+            <p
+              class="text-sm font-medium text-brand-600 dark:text-brand-400 mb-4"
+            >
+              Mr Kasahun
+            </p>
+            <p
+              class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed"
+            >
+              Leading the school with vision and dedication, ensuring academic
+              excellence and operational efficiency.
+            </p>
+          </div>
+
+          <!-- Leader 2 -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 shadow-sm text-center"
+          >
+            <div
+              class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-6 shadow-lg shadow-brand-500/20 border border-slate-200"
+            >
+              <img
+                src="img/Ayub.jpg"
+                alt="Profile Image"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">
+              Academic Director
+            </h3>
+            <p
+              class="text-sm font-medium text-accent-600 dark:text-accent-400 mb-4"
+            >
+              Mr Ayub
+            </p>
+            <p
+              class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed"
+            >
+              Overseeing curriculum development, teacher training, and
+              maintaining the highest academic standards.
+            </p>
+          </div>
+
+          <!-- Leader 3 -->
+          <div
+            class="reveal card-hover bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 shadow-sm text-center sm:col-span-2 lg:col-span-1"
+          >
+            <div
+              class="w-24 h-24 mx-auto rounded-full overflow-hidden mb-6 shadow-lg shadow-brand-500/20 border border-slate-200"
+            >
+              <img
+                src="img/Alima.png"
+                alt="Profile Image"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">
+              Student Affairs
+            </h3>
+            <p
+              class="text-sm font-medium text-violet-600 dark:text-violet-400 mb-4"
+            >
+              Ms Halima
+            </p>
+            <p
+              class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed"
+            >
+              Ensuring student well-being, discipline, and creating a positive
+              and supportive school culture.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- TESTIMONIALS SECTION                           -->
+    <!-- ============================================= -->
+    <section
+      class="relative py-24 md:py-32 bg-white dark:bg-slate-950 overflow-hidden"
+    >
+      <div
+        class="absolute bottom-0 right-0 w-80 h-80 bg-accent-50/50 dark:bg-accent-900/10 rounded-full blur-3xl translate-y-1/2 translate-x-1/2"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+          <div
+            class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 dark:bg-brand-900/30 border border-brand-100 dark:border-brand-800/50 mb-6"
+          >
+            <i
+              data-lucide="message-circle"
+              class="w-4 h-4 text-brand-600 dark:text-brand-400"
+            ></i>
+            <span
+              class="text-sm font-semibold text-brand-700 dark:text-brand-300"
+              >Testimonials</span
+            >
+          </div>
+          <h2
+            class="reveal text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6"
+          >
+            What Parents <span class="gradient-text">Say About Us</span>
+          </h2>
+          <p
+            class="reveal text-lg text-slate-500 dark:text-slate-400 leading-relaxed"
+          >
+            Hear from families who trust Meweda School with their children's
+            education.
+          </p>
+        </div>
+
+        <!-- Testimonials Grid -->
+        <div class="grid md:grid-cols-3 gap-8 stagger-children">
+          <!-- Testimonial 1 -->
+          <div
+            class="reveal card-hover bg-slate-50 dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 relative"
+          >
+            <div class="absolute -top-3 left-8">
+              <div
+                class="w-8 h-8 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center"
+              >
+                <i data-lucide="quote" class="w-4 h-4 text-white"></i>
+              </div>
+            </div>
+            <div class="flex gap-1 mb-4 mt-2">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              "My children have improved tremendously since joining Meweda. The
+              teachers are dedicated and the discipline program is outstanding.
+              I'm very proud to be a Meweda parent."
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-300 to-brand-500 flex items-center justify-center"
+              >
+                <span class="text-sm font-bold text-white">FM</span>
+              </div>
+              <div>
+                <div
+                  class="font-semibold text-slate-900 dark:text-white text-sm"
+                >
+                  Fuad Musa
+                </div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">
+                  Parent of 2 students
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div
+            class="reveal card-hover bg-slate-50 dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 relative"
+          >
+            <div class="absolute -top-3 left-8">
+              <div
+                class="w-8 h-8 rounded-full bg-gradient-to-br from-accent-500 to-accent-700 flex items-center justify-center"
+              >
+                <i data-lucide="quote" class="w-4 h-4 text-white"></i>
+              </div>
+            </div>
+            <div class="flex gap-1 mb-4 mt-2">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              "The career day program opened my daughter's eyes to aviation. She
+              now dreams of becoming a pilot! Meweda doesn't just teach — it
+              inspires. Best school in Jimma."
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-br from-accent-300 to-accent-500 flex items-center justify-center"
+              >
+                <span class="text-sm font-bold text-white">AG</span>
+              </div>
+              <div>
+                <div
+                  class="font-semibold text-slate-900 dark:text-white text-sm"
+                >
+                  Anwar Gali
+                </div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">
+                  Parent of 1 student
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div
+            class="reveal card-hover bg-slate-50 dark:bg-slate-800 rounded-3xl p-8 border border-slate-100 dark:border-slate-700 relative"
+          >
+            <div class="absolute -top-3 left-8">
+              <div
+                class="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center"
+              >
+                <i data-lucide="quote" class="w-4 h-4 text-white"></i>
+              </div>
+            </div>
+            <div class="flex gap-1 mb-4 mt-2">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 fill-amber-400 text-amber-400"
+              ></i>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              "What sets Meweda apart is the focus on character. My son is not
+              only doing well academically but has also become more respectful
+              and responsible. Truly holistic education."
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-300 to-violet-500 flex items-center justify-center"
+              >
+                <span class="text-sm font-bold text-white">KY</span>
+              </div>
+              <div>
+                <div
+                  class="font-semibold text-slate-900 dark:text-white text-sm"
+                >
+                  Kalid Yoya
+                </div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">
+                  Parent of 3 students
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- CONTACT SECTION                                -->
+    <!-- ============================================= -->
+    <section
+      id="contact"
+      class="relative py-24 md:py-32 bg-slate-50 dark:bg-slate-900 overflow-hidden"
+    >
+      <div class="absolute inset-0 pattern-dots opacity-30"></div>
+      <div
+        class="absolute top-0 left-0 w-96 h-96 bg-brand-100/40 dark:bg-brand-900/15 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2"
+      ></div>
+      <div
+        class="absolute bottom-0 right-0 w-80 h-80 bg-accent-100/40 dark:bg-accent-900/15 rounded-full blur-3xl translate-y-1/2 translate-x-1/2"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+          <div
+            class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 dark:bg-brand-900/30 border border-brand-100 dark:border-brand-800/50 mb-6"
+          >
+            <i
+              data-lucide="mail"
+              class="w-4 h-4 text-brand-600 dark:text-brand-400"
+            ></i>
+            <span
+              class="text-sm font-semibold text-brand-700 dark:text-brand-300"
+              >Get In Touch</span
+            >
+          </div>
+          <h2
+            class="reveal text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6"
+          >
+            Contact <span class="gradient-text">Meweda School</span>
+          </h2>
+          <p
+            class="reveal text-lg text-slate-500 dark:text-slate-400 leading-relaxed"
+          >
+            Ready to enroll your child? Have questions? We'd love to hear from
+            you.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+          <!-- Contact Form -->
+          <div class="reveal-left">
+            <form
+              id="contact-form"
+              class="bg-white dark:bg-slate-800 rounded-3xl p-8 md:p-10 border border-slate-100 dark:border-slate-700 shadow-sm"
+            >
+              <h3
+                class="text-2xl font-bold text-slate-900 dark:text-white mb-6"
+              >
+                Send Us a Message
+              </h3>
+
+              <div class="space-y-5">
+                <div>
+                  <label
+                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2"
+                    >Parent/Guardian Name</label
+                  >
+                  <input
+                    type="text"
+                    required
+                    placeholder="Enter your full name"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 dark:focus:border-brand-400 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2"
+                    >Phone Number</label
+                  >
+                  <input
+                    type="tel"
+                    required
+                    placeholder="+251 9XX XXX XXX"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 dark:focus:border-brand-400 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2"
+                    >Student Grade Level</label
+                  >
+                  <select
+                    required
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 dark:focus:border-brand-400 transition-colors"
+                  >
+                    <option value="" disabled selected>
+                      Select grade level
+                    </option>
+                    <option>Grade 1</option>
+                    <option>Grade 2</option>
+                    <option>Grade 3</option>
+                    <option>Grade 4</option>
+                    <option>Grade 5</option>
+                    <option>Grade 6</option>
+                    <option>Grade 7</option>
+                    <option>Grade 8</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2"
+                    >Message</label
+                  >
+                  <textarea
+                    rows="4"
+                    placeholder="Tell us about your child or ask any questions..."
+                    class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 dark:focus:border-brand-400 transition-colors resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn-shine w-full flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-brand-600 to-accent-600 text-white text-base font-bold rounded-xl hover:shadow-lg hover:shadow-brand-500/25 transition-all duration-300 hover:-translate-y-0.5"
+                >
+                  <i data-lucide="send" class="w-5 h-5"></i>
+                  Submit Inquiry
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Contact Info + Map -->
+          <div class="reveal-right space-y-8">
+            <!-- Contact Cards -->
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div
+                class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm"
+              >
+                <div
+                  class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center mb-4"
+                >
+                  <i
+                    data-lucide="map-pin"
+                    class="w-6 h-6 text-brand-600 dark:text-brand-400"
+                  ></i>
+                </div>
+                <div class="font-semibold text-slate-900 dark:text-white mb-1">
+                  Location
+                </div>
+                <div class="text-sm text-slate-500 dark:text-slate-400">
+                  Jimma, Oromia, Ethiopia
+                </div>
+              </div>
+
+              <div
+                class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm"
+              >
+                <div
+                  class="w-12 h-12 rounded-xl bg-accent-50 dark:bg-accent-900/30 flex items-center justify-center mb-4"
+                >
+                  <i
+                    data-lucide="phone"
+                    class="w-6 h-6 text-accent-600 dark:text-accent-400"
+                  ></i>
+                </div>
+                <div class="font-semibold text-slate-900 dark:text-white mb-1">
+                  Phone
+                </div>
+                <div class="text-sm text-slate-500 dark:text-slate-400">
+                  +251 91 166 1197
+                </div>
+                <div class="text-sm text-slate-500 dark:text-slate-400">
+                  +251 97 657 8954
+                </div>
+              </div>
+
+              <div
+                class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm"
+              >
+                <div
+                  class="w-12 h-12 rounded-xl bg-violet-50 dark:bg-violet-900/30 flex items-center justify-center mb-4"
+                >
+                  <i
+                    data-lucide="clock"
+                    class="w-6 h-6 text-violet-600 dark:text-violet-400"
+                  ></i>
+                </div>
+                <div class="font-semibold text-slate-900 dark:text-white mb-1">
+                  School Hours
+                </div>
+                <div class="text-sm text-slate-500 dark:text-slate-400">
+                  Mon–Fri: 8:00 AM – 3:10 PM
+                </div>
+              </div>
+
+              <div
+                class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-700 shadow-sm"
+              >
+                <div
+                  class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center mb-4"
+                >
+                  <i
+                    data-lucide="mail"
+                    class="w-6 h-6 text-amber-600 dark:text-amber-400"
+                  ></i>
+                </div>
+                <div class="font-semibold text-slate-900 dark:text-white mb-1">
+                  Email
+                </div>
+                <div class="text-sm text-slate-500 dark:text-slate-400">
+                  info@mewedaschool.com
+                </div>
+              </div>
+            </div>
+
+            <!-- Map Placeholder -->
+            <a
+              href="https://www.google.com/maps/place/Meweda+School/@7.6660347,36.8477988,19z/data=!4m6!3m5!1s0x17adb977303e3731:0x9e306c4e94ce2dd6!8m2!3d7.6659238!4d36.8477284!16s%2Fg%2F11t9q50pzn?entry=ttu&g_ep=EgoyMDI2MDYyNC4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block"
+            >
+              <div
+                class="map-placeholder rounded-2xl h-64 md:h-72 flex items-center justify-center border border-slate-200 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+              >
+                <div class="text-center relative z-10">
+                  <div
+                    class="w-16 h-16 mx-auto rounded-full bg-brand-100 dark:bg-brand-900/40 flex items-center justify-center mb-4"
+                  >
+                    <i
+                      data-lucide="map"
+                      class="w-8 h-8 text-brand-600 dark:text-brand-400"
+                    ></i>
+                  </div>
+
+                  <div class="font-semibold text-slate-700 dark:text-slate-300">
+                    Meweda, Yetebabarut
+                  </div>
+
+                  <div class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                    Jimma, Ethiopia • Click to open map
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FOOTER                                         -->
+    <!-- ============================================= -->
+    <footer class="relative bg-slate-900 dark:bg-black overflow-hidden">
+      <div
+        class="absolute inset-0"
+        style="
+          background-image: radial-gradient(
+            circle at 1px 1px,
+            rgba(255, 255, 255, 0.03) 1px,
+            transparent 0
+          );
+          background-size: 40px 40px;
+        "
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Main Footer -->
+        <div class="py-16 grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <!-- Brand -->
+          <div class="lg:col-span-1">
+            <a href="#hero" class="flex items-center gap-3 mb-6">
+              <div
+                class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 flex items-center justify-center"
+              >
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+              </div>
+              <div>
+                <div class="text-lg font-bold text-white">Meweda School</div>
+                <div class="text-xs text-slate-400">Jimma Branch</div>
+              </div>
+            </a>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+              Shaping future leaders of Ethiopia through quality education,
+              strong character, and career-focused learning.
+            </p>
+            <div class="flex gap-3">
+              <!-- Facebook (FIXED with SVG) -->
+              <a
+                href="https://facebook.com/fue.king.31"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-blue-600 flex items-center justify-center transition-colors group"
+                aria-label="Facebook"
+              >
+                <svg
+                  class="w-5 h-5 text-slate-400 group-hover:text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5V9.5A3.5 3.5 0 0 1 14.2 6h2.3v3h-2.3c-.6 0-1.2.6-1.2 1.2V12H17l-.5 3h-2.8v7A10 10 0 0 0 22 12z"
+                  />
+                </svg>
+              </a>
+
+              <!-- Telegram -->
+              <a
+                href="https://t.me/Fuad_Musa"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-500 flex items-center justify-center transition-colors group"
+                aria-label="Telegram"
+              >
+                <i
+                  data-lucide="send"
+                  class="w-5 h-5 text-slate-400 group-hover:text-white"
+                ></i>
+              </a>
+
+              <!-- Twitter -->
+              <a
+                href="https://twitter.com/Fuad_Musa_Adem"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-sky-500 flex items-center justify-center transition-colors group"
+                aria-label="Twitter"
+              >
+                <svg
+                  class="w-5 h-5 text-slate-400 group-hover:text-white"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M18.9 2H22l-6.8 7.8L23 22h-6.7l-5.2-6.6L5.3 22H2l7.3-8.4L1 2h6.9l4.7 6L18.9 2zm-1.2 18h1.9L6.1 3.9H4.1L17.7 20z"
+                  />
+                </svg>
+              </a>
+
+              <!-- Phone -->
+              <a
+                href="tel:+251911661197"
+                class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-green-600 flex items-center justify-center transition-colors group"
+                aria-label="Phone"
+              >
+                <i
+                  data-lucide="phone"
+                  class="w-5 h-5 text-slate-400 group-hover:text-white"
+                ></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4
+              class="text-sm font-bold text-white uppercase tracking-wider mb-5"
+            >
+              Quick Links
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#about"
+                  class="text-sm text-slate-400 hover:text-white transition-colors"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#programs"
+                  class="text-sm text-slate-400 hover:text-white transition-colors"
+                  >Programs</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#features"
+                  class="text-sm text-slate-400 hover:text-white transition-colors"
+                  >Features</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#leadership"
+                  class="text-sm text-slate-400 hover:text-white transition-colors"
+                  >Leadership</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  class="text-sm text-slate-400 hover:text-white transition-colors"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Programs -->
+          <div>
+            <h4
+              class="text-sm font-bold text-white uppercase tracking-wider mb-5"
+            >
+              Programs
+            </h4>
+            <ul class="space-y-3">
+              <li>
+                <span class="text-sm text-slate-400">Languages</span>
+              </li>
+              <li>
+                <span class="text-sm text-slate-400">Mathematics</span>
+              </li>
+              <li>
+                <span class="text-sm text-slate-400">General Science</span>
+              </li>
+              <li>
+                <span class="text-sm text-slate-400">ICT & Computer</span>
+              </li>
+              <li>
+                <span class="text-sm text-slate-400">Career Guidance</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div>
+            <h4
+              class="text-sm font-bold text-white uppercase tracking-wider mb-5"
+            >
+              Contact Info
+            </h4>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <i
+                  data-lucide="map-pin"
+                  class="w-5 h-5 text-brand-400 mt-0.5 flex-shrink-0"
+                ></i>
+                <span class="text-sm text-slate-400"
+                  >Jimma, Oromia, Ethiopia</span
+                >
+              </li>
+              <li class="flex items-start gap-3">
+                <i
+                  data-lucide="phone"
+                  class="w-5 h-5 text-brand-400 mt-0.5 flex-shrink-0"
+                ></i>
+                <span class="text-sm text-slate-400">+251 91 166 1197</span>
+                <span class="text-sm text-slate-400">+251 97 657 8954</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i
+                  data-lucide="mail"
+                  class="w-5 h-5 text-brand-400 mt-0.5 flex-shrink-0"
+                ></i>
+                <span class="text-sm text-slate-400"
+                  >info@mewedaschool.com</span
+                >
+              </li>
+              <li class="flex items-start gap-3">
+                <i
+                  data-lucide="clock"
+                  class="w-5 h-5 text-brand-400 mt-0.5 flex-shrink-0"
+                ></i>
+                <span class="text-sm text-slate-400"
+                  >Mon–Fri: 8AM – 3:10PM</span
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div
+          class="py-6 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4"
+        >
+          <p class="text-sm text-slate-500">
+            &copy; 2025 Meweda School — Jimma Branch. All rights reserved.
+          </p>
+          <p class="text-sm text-slate-600">
+            Quality Education for a Better Future
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================= -->
+    <!-- TOAST NOTIFICATION                             -->
+    <!-- ============================================= -->
+    <div
+      id="toast"
+      class="toast fixed bottom-6 right-6 z-[100] bg-white dark:bg-slate-800 rounded-2xl shadow-2xl shadow-black/10 dark:shadow-black/30 border border-slate-100 dark:border-slate-700 p-5 flex items-center gap-4 max-w-sm"
+    >
+      <div
+        class="w-12 h-12 rounded-xl bg-accent-50 dark:bg-accent-900/30 flex items-center justify-center flex-shrink-0"
+      >
+        <i
+          data-lucide="check-circle-2"
+          class="w-6 h-6 text-accent-600 dark:text-accent-400"
+        ></i>
+      </div>
+      <div>
+        <div class="font-semibold text-slate-900 dark:text-white text-sm">
+          Message Sent!
+        </div>
+        <div class="text-xs text-slate-500 dark:text-slate-400">
+          We'll get back to you shortly.
+        </div>
+      </div>
+      <button
+        id="toast-close"
+        class="ml-2 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors flex-shrink-0"
+        aria-label="Close notification"
+      >
+        <i data-lucide="x" class="w-4 h-4 text-slate-400"></i>
+      </button>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- BACK TO TOP BUTTON                             -->
+    <!-- ============================================= -->
+    <button
+      id="back-to-top"
+      class="fixed bottom-6 left-6 z-50 w-12 h-12 rounded-xl bg-gradient-to-br from-brand-600 to-accent-600 text-white shadow-lg shadow-brand-500/25 flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:shadow-xl hover:-translate-y-0"
+      aria-label="Back to top"
+    >
+      <i data-lucide="chevron-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- ============================================= -->
+    <!-- JAVASCRIPT                                     -->
+    <!-- ============================================= -->
+    <script>
+      // ============================
+      // Theme Management
+      // ============================
+      (function () {
+        const html = document.documentElement;
+        const toggleDesktop = document.getElementById("theme-toggle");
+        const toggleMobile = document.getElementById("theme-toggle-mobile");
+
+        // Get saved theme or default to light
+        function getSavedTheme() {
+          return localStorage.getItem("meweda-theme") || "light";
+        }
+
+        // Apply theme
+        function applyTheme(theme, animate) {
+          if (animate) {
+            html.classList.add("theme-transitioning");
+            setTimeout(() => html.classList.remove("theme-transitioning"), 500);
+          }
+          html.classList.remove("light", "dark");
+          html.classList.add(theme);
+          localStorage.setItem("meweda-theme", theme);
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+          const current = html.classList.contains("dark") ? "dark" : "light";
+          const next = current === "dark" ? "light" : "dark";
+          applyTheme(next, true);
+        }
+
+        // Initialize
+        applyTheme(getSavedTheme(), false);
+
+        // Event listeners
+        if (toggleDesktop) {
+          toggleDesktop.addEventListener("click", toggleTheme);
+          toggleDesktop.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleTheme();
+            }
+          });
+        }
+        if (toggleMobile) {
+          toggleMobile.addEventListener("click", toggleTheme);
+          toggleMobile.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleTheme();
+            }
+          });
+        }
+      })();
+
+      // ============================
+      // Initialize Lucide Icons
+      // ============================
+      lucide.createIcons();
+
+      // ============================
+      // Navbar Scroll Effect
+      // ============================
+      const navbar = document.getElementById("navbar");
+      let lastScroll = 0;
+
+      function handleNavScroll() {
+        const currentScroll = window.scrollY;
+        if (currentScroll > 80) {
+          navbar.style.background = "rgba(15, 23, 42, 0.9)";
+          navbar.style.backdropFilter = "blur(16px)";
+          navbar.style.webkitBackdropFilter = "blur(16px)";
+          navbar.style.boxShadow = "0 4px 30px rgba(0, 0, 0, 0.15)";
+        } else {
+          navbar.style.background = "transparent";
+          navbar.style.backdropFilter = "none";
+          navbar.style.webkitBackdropFilter = "none";
+          navbar.style.boxShadow = "none";
+        }
+        lastScroll = currentScroll;
+      }
+
+      window.addEventListener("scroll", handleNavScroll, { passive: true });
+      handleNavScroll();
+
+      // ============================
+      // Mobile Menu
+      // ============================
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const menuIcon = document.getElementById("menu-icon");
+      let menuOpen = false;
+
+      mobileMenuBtn.addEventListener("click", function () {
+        menuOpen = !menuOpen;
+        mobileMenu.classList.toggle("open", menuOpen);
+        menuIcon.setAttribute("data-lucide", menuOpen ? "x" : "menu");
+        lucide.createIcons();
+      });
+
+      // Close mobile menu on link click
+      document.querySelectorAll(".mobile-link").forEach(function (link) {
+        link.addEventListener("click", function () {
+          menuOpen = false;
+          mobileMenu.classList.remove("open");
+          menuIcon.setAttribute("data-lucide", "menu");
+          lucide.createIcons();
+        });
+      });
+
+      // ============================
+      // Scroll Reveal
+      // ============================
+      const revealElements = document.querySelectorAll(
+        ".reveal, .reveal-left, .reveal-right, .reveal-scale",
+      );
+
+      const revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+      );
+
+      revealElements.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+
+      // ============================
+      // Counter Animation
+      // ============================
+      const counters = document.querySelectorAll(".counter");
+      let countersAnimated = false;
+
+      const counterObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting && !countersAnimated) {
+              countersAnimated = true;
+              counters.forEach(function (counter) {
+                const target = parseInt(counter.getAttribute("data-target"));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+
+                function updateCounter() {
+                  current += step;
+                  if (current < target) {
+                    counter.textContent = Math.floor(current);
+                    requestAnimationFrame(updateCounter);
+                  } else {
+                    counter.textContent = target;
+                  }
+                }
+
+                updateCounter();
+              });
+            }
+          });
+        },
+        { threshold: 0.3 },
+      );
+
+      counters.forEach(function (counter) {
+        counterObserver.observe(counter.closest(".reveal-scale") || counter);
+      });
+
+      // ============================
+      // Contact Form
+      // ============================
+      const contactForm = document.getElementById("contact-form");
+      const toast = document.getElementById("toast");
+      const toastClose = document.getElementById("toast-close");
+
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Show toast
+        toast.classList.add("show");
+
+        // Reset form
+        contactForm.reset();
+
+        // Auto hide after 5s
+        setTimeout(function () {
+          toast.classList.remove("show");
+        }, 5000);
+      });
+
+      toastClose.addEventListener("click", function () {
+        toast.classList.remove("show");
+      });
+
+      // ============================
+      // Back to Top
+      // ============================
+      const backToTop = document.getElementById("back-to-top");
+
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (window.scrollY > 600) {
+            backToTop.style.opacity = "1";
+            backToTop.style.transform = "translateY(0)";
+            backToTop.style.pointerEvents = "auto";
+          } else {
+            backToTop.style.opacity = "0";
+            backToTop.style.transform = "translateY(16px)";
+            backToTop.style.pointerEvents = "none";
+          }
+        },
+        { passive: true },
+      );
+
+      backToTop.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // ============================
+      // Active Nav Link Highlight
+      // ============================
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      window.addEventListener(
+        "scroll",
+        function () {
+          let current = "";
+          sections.forEach(function (section) {
+            const sectionTop = section.offsetTop - 120;
+            if (window.scrollY >= sectionTop) {
+              current = section.getAttribute("id");
+            }
+          });
+
+          navLinks.forEach(function (link) {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === "#" + current) {
+              link.classList.add("active");
+            }
+          });
+        },
+        { passive: true },
+      );
+    </script>
+  </body>
+</html>
